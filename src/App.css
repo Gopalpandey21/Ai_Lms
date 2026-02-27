@@ -1,0 +1,237 @@
+/* =========================================
+   1. BASE & LAYOUT
+========================================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+.app-container {
+    max-width: 448px;
+    margin: 0 auto;
+    height: 100dvh;
+    background: linear-gradient(-45deg, #70a3da, #69a3d0, #b45380, #b3be6b);
+    background-size: 400% 400%;
+    animation: moveGradient 8s ease infinite;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+@keyframes moveGradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.global-header {
+    background-color: #faf4e62e;
+    padding: 0.5rem 1.5rem 0.5rem;
+    flex-shrink: 0;
+    z-index: 50;
+    margin: 0px 3px 0 3px;
+    transition: border-radius 0.5s ease-in-out, box-shadow 0.5s ease-in-out;
+}
+.global-header-rounded {
+    border-bottom-left-radius: 25px;
+    border-bottom-right-radius: 25px;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); /* नीचे हल्की सी परछाई अच्छी लगेगी */
+}
+
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+}
+
+.home-page-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* =========================================
+   2. TOP NAV & HERO (Collapsible)
+========================================= */
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 20px;
+    padding: 15px 0 0 0;
+}
+
+.logo-box {
+    width: 3.5rem; height: 4rem;
+    background-color: #fefce8;
+    border: 1px solid #fde047;
+    border-radius: 0.25rem;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.logo-text { font-size: 10px; text-align: center; font-weight: bold; color: #1e3a8a; line-height: 1.25; }
+
+.btn-teacher {
+    background-color: #9fa2e6; color: white;
+    padding: 0.5rem 1rem; border-radius: 0.75rem;
+    font-size: 0.875rem; font-weight: 600; border: none;
+    cursor: pointer; transition: 0.2s;
+}
+
+.btn-teacher:hover { background-color: #8b8ede; }
+
+.collapsible-section {
+    overflow: hidden;
+    max-height: 600px; /* Transition ke liye max-height zaroori hai */
+    transition: max-height 0.5s ease-in-out, opacity 0.3s ease-in-out, padding 0.5s ease-in-out, margin 0.5s ease-in-out;
+    opacity: 1;
+    flex-shrink: 0;
+}
+
+.section-collapsed {
+    max-height: 0 !important;
+    opacity: 0 !important;
+    padding-top: 0 !important; padding-bottom: 0 !important;
+    margin-top: 0 !important; margin-bottom: 0 !important;
+    pointer-events: none;
+}
+
+.home-hero-wrapper {
+    background-color: #faf4e62e;
+    padding-bottom: 1.5rem;
+    border-bottom-left-radius: 40px; border-bottom-right-radius: 40px;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+    margin: 0px 3px 0 3px;
+}
+
+.hero { display: flex; flex-direction: column; align-items: center; }
+.hero-img-box { width: 16rem; height: 9rem; margin-bottom: 0.5rem; }
+.hero-img-box img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 4px 3px rgba(0, 0, 0, 0.07)); }
+.hero-title { display: flex; align-items: center; font-size: 3rem; font-weight: bold; letter-spacing: -1px; gap: 0.5rem; }
+.hero-title span:first-child { color: #3a8ee6; }
+.hero-title span:last-child { background-color: #3a8ee6; color: white; padding: 0.25rem 0.75rem; border-radius: 1rem; font-size: 2.5rem; margin-left: 0.25rem; }
+.hero-subtitle { color: #6b7280; font-size: 0.875rem; margin-top: 0.75rem; font-weight: 500; }
+
+/* =========================================
+   3. ACTION BUTTONS
+========================================= */
+.action-buttons { padding: 0 0.5rem; margin-top: 1rem; display: flex; flex-direction: column; gap: 13px; }
+.btn-action {
+    width: 100%; background-color: #f6f2e882; color: #3a8ee6;
+    font-weight: bold; font-size: 14px; padding: 6px;
+    border-radius: 0.35rem; border: none; cursor: pointer;
+    transition: 0.2s; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+.btn-action:hover { background-color: #ece7db; }
+
+/* =========================================
+   4. EXPANDING CHAT CONTAINER (Blue Box)
+========================================= */
+.expanding-chat-container {
+    background-color: #89b8d9; /* Apka custom blue color */
+    border-radius: 1rem;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    
+    transition: flex-grow 0.5s ease-in-out, border-radius 0.5s ease-in-out, margin 0.5s ease-in-out;
+    
+    margin-left: 1.5rem; margin-right: 1.5rem;
+    margin-top: auto; 
+    margin-bottom: 90px; /* Bottom Nav gap */
+    
+    flex-shrink: 0;
+    position: relative;
+    z-index: 10;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.06);
+    overflow: hidden;
+}
+
+.chat-expanded {
+    flex: 1;       /* <-- flex-grow: 1 की जगह इसे लिखें */
+    min-height: 0; /* <-- यह जोड़ें (सबसे ज़रूरी) */
+    margin-top: 0;
+    margin-bottom: 90px;
+    margin-left: 0; margin-right: 0;
+    border-radius: 0;
+    border-top-left-radius: 1rem; border-top-right-radius: 1rem;
+}
+
+.chat-history {
+    flex: 1;
+    overflow-y: auto; /* यह स्क्रॉल लाएगा */
+    min-height: 0;    /* <-- यह जोड़ें */
+    margin-bottom: 0.5rem;
+    /* background-color: rgba(255, 255, 255, 0.4); */
+    border-radius: 0.5rem;
+    padding: 1rem;
+    animation: fadeIn 0.5s ease-in-out 0.3s both;
+}
+
+.chat-placeholder { text-align: center; color: #1e293b; font-size: 0.875rem; margin-top: 1rem; }
+
+/* Input controls hamesha bottom mein */
+.chat-controls-wrapper { display: flex; flex-direction: column; gap: 0.75rem; flex-shrink: 0; margin-top: auto; }
+.chat-input-box { background-color: white; border-radius: 10px; display: flex; align-items: center; padding: 7px; }
+.chat-input-box input { flex: 1; outline: none; border: none; background: transparent; color: #1f2937; font-size: 0.875rem; font-weight: 500; }
+.chat-input-box input::placeholder { color: #6b7280; }
+.btn-send { background: none; border: none; cursor: pointer; color: black; margin-left: 0.5rem; display: flex; align-items: center; }
+.btn-send:hover { color: #3b82f6; }
+.btn-send svg { width: 1.25rem; height: 1.25rem; }
+
+.chat-dropdown {
+    background-color: #f2f4f5; border-radius: 0.75rem; display: flex; align-items: center;
+    justify-content: space-between; padding: 4px 12px 4px 5px; cursor: pointer; transition: 0.2s;
+}
+.chat-dropdown:hover { background-color: #e8ecef; }
+.chat-dropdown span:first-child { color: #1f2937; font-size: 0.875rem; font-weight: 500; }
+.chat-dropdown span:last-child { color: black; font-size: 0.75rem; }
+
+/* =========================================
+   5. CHAT BUBBLES
+========================================= */
+.message-list { display: flex; flex-direction: column; gap: 0.75rem; padding-bottom: 0.5rem; }
+.message-row { display: flex; width: 100%; }
+.row-user { justify-content: flex-end; }
+.row-bot { justify-content: flex-start; }
+
+.chat-bubble {
+    max-width: 80%; padding: 0.75rem 1rem; border-radius: 1rem;
+    font-size: 0.875rem; line-height: 1.4; word-wrap: break-word;
+    animation: fadeIn 0.3s ease-in-out;
+}
+.bubble-user { background-color: #3a8ee6; color: white; border-bottom-right-radius: 0.25rem; box-shadow: 0 2px 4px rgba(58, 142, 230, 0.2); }
+.bubble-bot { background-color: white; color: #1f2937; border-bottom-left-radius: 0.25rem; border: 1px solid #e5e7eb; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================
+   6. BOTTOM NAV
+========================================= */
+.bottom-nav {
+    position: absolute; bottom: 0; width: 100%; padding: 1rem 1rem 1rem;
+    display: flex; justify-content: space-between; align-items: flex-end;
+    background: transparent; z-index: 20;
+}
+.nav-gif { width: 2.25rem; height: 2.25rem; cursor: pointer; border-radius: 0.25rem; }
+.nav-center-wrapper {
+    width: 4.5rem; height: 4.5rem; background: linear-gradient(to top right, #ffe4e6, #dbeafe);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); margin-bottom: 0.5rem;
+    cursor: pointer; border: 4px solid #FDF8ED; transition: transform 0.2s;
+}
+.nav-center-wrapper:hover { transform: scale(1.05); }
+.nav-center-gif { width: 2.5rem; height: 2.5rem; background-color: #d1d5db; border-radius: 50%; }
